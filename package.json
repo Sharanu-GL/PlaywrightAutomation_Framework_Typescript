@@ -1,0 +1,33 @@
+{
+  "name": "playwright-cucumber-ts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm-run-all --sequential --continue-on-error clean:allure test:cucumber allure:generate allure:open",
+    "test:cucumber": "cucumber-js",
+    "test:smoke": "npm-run-all --sequential --continue-on-error clean:allure test:smoke:cucumber allure:generate allure:open",
+    "test:smoke:cucumber": "cucumber-js --tags @smoke",
+    "test:regression": "npm-run-all --sequential --continue-on-error clean:allure test:regression:cucumber allure:generate allure:open",
+    "test:regression:cucumber": "cucumber-js --tags @regression",
+    "test:api": "npm-run-all --sequential --continue-on-error clean:allure test:api:cucumber allure:generate allure:open",
+    "test:api:cucumber": "cucumber-js --tags @api",
+    "clean:allure": "rimraf reports/allure-results reports/allure-report",
+    "allure:generate": "allure generate reports/allure-results --clean --output reports/allure-report",
+    "allure:open": "allure open reports/allure-report"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "allure-commandline": "^2.46.2",
+    "allure-cucumberjs": "^3.16.0",
+    "npm-run-all": "^4.1.5",
+    "playwright": "^1.66.0",
+    "rimraf": "^6.1.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
